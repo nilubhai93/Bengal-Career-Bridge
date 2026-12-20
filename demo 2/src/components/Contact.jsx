@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -12,44 +12,18 @@ import {
   SITE_CONFIG,
   buildWhatsAppUrl,
   formatAdmissionWhatsAppMessage,
+  validateEnquiryForm,
 } from '../config';
 import WhatsAppIcon from './WhatsAppIcon';
 
-export default function Contact({ preselectedCourse = '' }) {
+export default function Contact() {
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
-    course: preselectedCourse || '',
     message: '',
   });
   const [errors, setErrors] = useState({});
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('');
-
-  useEffect(() => {
-    if (preselectedCourse) {
-      setFormData((prev) => ({ ...prev, course: preselectedCourse }));
-      setErrors((prev) => ({ ...prev, course: '' }));
-    }
-  }, [preselectedCourse]);
-
-  const validate = () => {
-    const nextErrors = {};
-
-    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
-      nextErrors.fullName = 'Please enter your full name.';
-    }
-
-    const phoneDigits = formData.phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-      nextErrors.phone = 'Please enter a valid 10-digit WhatsApp or mobile number.';
-    }
-
-    if (!formData.course) {
-      nextErrors.course = 'Please select a course or specialization.';
-    }
-
-    return nextErrors;
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -64,7 +38,7 @@ export default function Contact({ preselectedCourse = '' }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const validationErrors = validate();
+    const validationErrors = validateEnquiryForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
@@ -202,11 +176,11 @@ export default function Contact({ preselectedCourse = '' }) {
             </div>
           </div>
 
-          {/* Admission Enquiry Form */}
+          {/* Contact Us Form */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
             <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="text-xl font-bold text-[#0B2A63]">Admission Enquiry Form</h3>
+                <h3 className="text-xl font-bold text-[#0B2A63]">Contact Us</h3>
                 <p className="mt-1 text-sm text-slate-600">
                   Fill out the details below and send directly via WhatsApp.
                 </p>
@@ -235,11 +209,10 @@ export default function Contact({ preselectedCourse = '' }) {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-                  className={`mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
-                    errors.fullName
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                      : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
-                  }`}
+                  className={`mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${errors.fullName
+                    ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                    : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
+                    }`}
                 />
                 {errors.fullName && (
                   <p
@@ -252,80 +225,38 @@ export default function Contact({ preselectedCourse = '' }) {
                 )}
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-semibold text-[#0B2A63]"
-                  >
-                    WhatsApp / Mobile Number <span className="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    placeholder="e.g. +91 98765 43210"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'phone-error' : undefined}
-                    className={`mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
-                      errors.phone
-                        ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-semibold text-[#0B2A63]"
+                >
+                  WhatsApp / Mobile Number <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="e.g. +91 98765 43210"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'phone-error' : undefined}
+                  className={`mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${errors.phone
+                    ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                    : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
                     }`}
-                  />
-                  {errors.phone && (
-                    <p
-                      id="phone-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
-                    >
-                      <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      {errors.phone}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="course"
-                    className="block text-sm font-semibold text-[#0B2A63]"
+                />
+                {errors.phone && (
+                  <p
+                    id="phone-error"
+                    className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
                   >
-                    Course Interested In <span className="text-red-600">*</span>
-                  </label>
-                  <select
-                    id="course"
-                    name="course"
-                    required
-                    value={formData.course}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.course)}
-                    aria-describedby={errors.course ? 'course-error' : undefined}
-                    className={`mt-1.5 block w-full rounded-xl border bg-white px-4 py-3 text-base text-[#172B4D] transition-colors focus:outline-none focus:ring-2 ${
-                      errors.course
-                        ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
-                    }`}
-                  >
-                    <option value="">Select a course</option>
-                    {SITE_CONFIG.enquiryCourses.map((course) => (
-                      <option key={course.value} value={course.value}>
-                        {course.label}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.course && (
-                    <p
-                      id="course-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
-                    >
-                      <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      {errors.course}
-                    </p>
-                  )}
-                </div>
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {errors.phone}
+                  </p>
+                )}
               </div>
 
               <div>

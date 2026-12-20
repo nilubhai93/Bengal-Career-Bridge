@@ -1,7 +1,7 @@
 /**
  * Central configuration for Bengal Career Bridge.
  * Update phone numbers, WhatsApp destination number, email, website,
- * and course enquiry options here without touching component code.
+ * and course options here without touching component code.
  */
 export const SITE_CONFIG = {
   brandName: 'Bengal Career Bridge',
@@ -33,7 +33,6 @@ export const SITE_CONFIG = {
     { label: 'Contact', href: '#contact' },
   ],
   enquiryCourses: [
-    { value: 'HS', label: 'HS (Higher Secondary - Vocational)' },
     { value: 'ITI', label: 'ITI (Industrial Training Institute)' },
     { value: 'Diploma', label: 'Diploma Programs' },
     { value: 'EV', label: 'Electric Vehicle (EV) Technology' },
@@ -45,6 +44,13 @@ export const SITE_CONFIG = {
 };
 
 /**
+ * Generates the FormSubmit AJAX endpoint for sending form enquiries to email.
+ */
+export function buildFormSubmitUrl(email = SITE_CONFIG.contact.email) {
+  return `https://formsubmit.co/ajax/${encodeURIComponent(email.trim())}`;
+}
+
+/**
  * Generates a properly encoded https://wa.me/ URL for any message text.
  */
 export function buildWhatsAppUrl(message) {
@@ -53,17 +59,44 @@ export function buildWhatsAppUrl(message) {
 }
 
 /**
- * Formats the admission enquiry form submission into a clear WhatsApp message.
+ * Validates common enquiry fields shared by the contact and admission forms.
+ */
+export function validateEnquiryForm({ fullName, phone, course }, { requireCourse = false } = {}) {
+  const errors = {};
+
+  if (!fullName.trim() || fullName.trim().length < 2) {
+    errors.fullName = 'Please enter your full name.';
+  }
+
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+    errors.phone = 'Please enter a valid 10-digit WhatsApp or mobile number.';
+  }
+
+  if (requireCourse && !course) {
+    errors.course = 'Please select a course.';
+  }
+
+  return errors;
+}
+
+/**
+ * Formats an enquiry form submission into a clear WhatsApp message.
  */
 export function formatAdmissionWhatsAppMessage({ fullName, phone, course, message }) {
   const lines = [
     `Hello ${SITE_CONFIG.brandName},`,
     '',
-    'I would like to submit an admission enquiry:',
+    course
+      ? 'I would like to submit an admission enquiry:'
+      : 'I would like to submit an enquiry:',
     `• Full Name: ${fullName.trim()}`,
     `• WhatsApp / Mobile: ${phone.trim()}`,
-    `• Course Interested In: ${course}`,
   ];
+
+  if (course && course.trim()) {
+    lines.push(`• Course Interested In: ${course.trim()}`);
+  }
 
   if (message && message.trim()) {
     lines.push(`• Message: ${message.trim()}`);

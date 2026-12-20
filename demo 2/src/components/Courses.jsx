@@ -3,24 +3,13 @@ import {
   ArrowRight,
   Award,
   BatteryCharging,
-  BookOpen,
   Check,
-  Cog,
   Sun,
   Wrench,
   Zap,
 } from 'lucide-react';
 
 const COURSE_PROGRAMS = [
-  {
-    title: 'Higher Secondary (HS)',
-    subtitle: 'Vocational stream with technical and skill-based learning.',
-    image: '/images/course-hs.webp',
-    alt: 'Higher Secondary vocational technical training laboratory with students testing circuits',
-    icon: BookOpen,
-    emoji: '🎓',
-    enquiryValue: 'HS',
-  },
   {
     title: 'Industrial Training Institute (ITI)',
     subtitle: 'Trade-based industry skills.',
@@ -81,28 +70,9 @@ const SPECIALIZATIONS = [
       'Battery Pack Assembly & Maintenance',
     ],
   },
-  {
-    title: 'Engineering Streams',
-    emoji: '',
-    icon: Cog,
-    image: '/images/spec-engineering.webp',
-    alt: 'Mechanical, Electrical, and Electronics engineering training laboratory',
-    enquiryValue: '',
-    topics: [
-      'Mechanical Engineering',
-      'Electrical Engineering',
-      'Electronics Engineering',
-    ],
-  },
 ];
 
-export default function Courses({ onSelectCourse }) {
-  const handleEnquireClick = (courseValue) => {
-    if (onSelectCourse && courseValue) {
-      onSelectCourse(courseValue);
-    }
-  };
-
+export default function Courses() {
   return (
     <section id="courses" className="bg-[#F7FAFE] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -127,7 +97,7 @@ export default function Courses({ onSelectCourse }) {
           <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">
             Training Programs
           </h3>
-          <div className="mt-6 grid gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:gap-8">
             {COURSE_PROGRAMS.map((course) => {
               const Icon = course.icon;
               return (
@@ -168,7 +138,6 @@ export default function Courses({ onSelectCourse }) {
                     <div className="mt-5 border-t border-slate-100 pt-4">
                       <a
                         href="#contact"
-                        onClick={() => handleEnquireClick(course.enquiryValue)}
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1265B5] transition-colors hover:text-[#0B2A63]"
                       >
                         Enquire for Admission
@@ -187,7 +156,7 @@ export default function Courses({ onSelectCourse }) {
           <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">
             Specialization Areas
           </h3>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SPECIALIZATIONS.map((spec) => {
               const Icon = spec.icon;
               return (
@@ -240,7 +209,6 @@ export default function Courses({ onSelectCourse }) {
                     <div className="mt-5 border-t border-slate-100 pt-3.5">
                       <a
                         href="#contact"
-                        onClick={() => handleEnquireClick(spec.enquiryValue)}
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#16803C] transition-colors hover:text-[#0B2A63]"
                       >
                         Apply for {spec.enquiryValue || 'Details'}

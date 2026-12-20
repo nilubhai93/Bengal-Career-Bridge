@@ -11,9 +11,13 @@ import WhyChooseUs from './components/WhyChooseUs';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import AdmissionModal from './components/AdmissionModal';
 
 export default function App() {
-  const [selectedCourse, setSelectedCourse] = useState('');
+  const [isAdmissionModalOpen, setIsAdmissionModalOpen] = useState(false);
+
+  const openAdmissionModal = () => setIsAdmissionModalOpen(true);
+  const closeAdmissionModal = () => setIsAdmissionModalOpen(false);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -87,20 +91,21 @@ export default function App() {
       </a>
 
       <div className="flex min-h-screen flex-col bg-white text-[#172B4D]">
-        <Header />
+        <Header onOpenAdmissionModal={openAdmissionModal} />
 
         <main id="main-content" className="flex-1">
           <Hero />
           <About />
-          <Courses onSelectCourse={setSelectedCourse} />
+          <Courses />
           <Facilities />
           <Careers />
-          <WhyChooseUs />
-          <Contact preselectedCourse={selectedCourse} />
+          <WhyChooseUs onOpenAdmissionModal={openAdmissionModal} />
+          <Contact />
         </main>
 
         <Footer />
         <WhatsAppButton />
+        <AdmissionModal isOpen={isAdmissionModalOpen} onClose={closeAdmissionModal} />
       </div>
     </>
   );

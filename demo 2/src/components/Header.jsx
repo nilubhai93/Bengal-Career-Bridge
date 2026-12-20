@@ -3,11 +3,16 @@ import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config';
 import Logo from './Logo';
 
-export default function Header() {
+export default function Header({ onOpenAdmissionModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
+  };
+
+  const handleMobileApplyClick = () => {
+    setMobileMenuOpen(false);
+    onOpenAdmissionModal?.();
   };
 
   return (
@@ -35,12 +40,13 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-lg bg-[#0B2A63] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1265B5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5] focus-visible:ring-offset-2"
+          <button
+            type="button"
+            onClick={onOpenAdmissionModal}
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[#0B2A63] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1265B5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5] focus-visible:ring-offset-2"
           >
             Apply Now
-          </a>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -74,13 +80,13 @@ export default function Header() {
               </a>
             ))}
             <div className="pt-2">
-              <a
-                href="#contact"
-                onClick={handleLinkClick}
-                className="flex w-full items-center justify-center rounded-lg bg-[#0B2A63] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1265B5]"
+              <button
+                type="button"
+                onClick={handleMobileApplyClick}
+                className="flex w-full cursor-pointer items-center justify-center rounded-lg bg-[#0B2A63] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1265B5]"
               >
                 Apply Now
-              </a>
+              </button>
             </div>
           </nav>
         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Compass, Target } from 'lucide-react';
+import { CheckCircle2, Target } from 'lucide-react';
 
 const MISSION_POINTS = [
   'Deliver practical, industry-aligned training.',
@@ -32,45 +32,33 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
-          {/* Our Vision */}
-          <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F7FAFE] p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1265B5]/40 hover:shadow-md sm:p-8">
-            <div>
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B2A63] text-[#F5C518] shadow-sm">
-                  <Compass className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">Our Vision</h3>
-              </div>
-              <p className="mt-5 text-base leading-relaxed text-[#172B4D] sm:text-lg">
-                To create a skilled, industry-ready workforce for a sustainable and
-                technology-driven future.
-              </p>
+        <article className="mx-auto mt-12 max-w-4xl rounded-2xl border border-slate-200/90 bg-[#F7FAFE] p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1265B5]/40 hover:shadow-md sm:p-10">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B2A63] text-[#F5C518] shadow-sm">
+              <Target className="h-6 w-6" aria-hidden="true" />
             </div>
-            <div className="mt-6 h-1 w-12 rounded-full bg-[#F5C518] transition-all duration-300 group-hover:w-20" aria-hidden="true" />
-          </article>
+            <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">
+              Our Mission &amp; Vision
+            </h3>
+          </div>
 
-          {/* Our Mission */}
-          <article className="group rounded-2xl border border-slate-200/90 bg-[#F7FAFE] p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#16803C]/40 hover:shadow-md sm:p-8">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#16803C] text-white shadow-sm">
-                <Target className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">Our Mission</h3>
-            </div>
-            <ul className="mt-5 space-y-3.5">
-              {MISSION_POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-base text-[#172B4D]">
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#16803C]"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
+          <p className="mt-5 text-base leading-relaxed text-[#172B4D] sm:text-lg">
+            To create a skilled, industry-ready workforce for a sustainable and
+            technology-driven future.
+          </p>
+
+          <ul className="mt-5 space-y-3">
+            {MISSION_POINTS.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-base text-[#172B4D]">
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#16803C]"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
   );

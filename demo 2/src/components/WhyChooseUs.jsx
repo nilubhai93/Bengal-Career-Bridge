@@ -37,7 +37,7 @@ const REASONS = [
   },
 ];
 
-export default function WhyChooseUs() {
+export default function WhyChooseUs({ onOpenAdmissionModal }) {
   return (
     <section id="why-choose-us" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -87,13 +87,14 @@ export default function WhyChooseUs() {
               enrollment.
             </p>
           </div>
-          <a
-            href="#contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#F5C518] px-6 py-3 text-sm font-bold text-[#0B2A63] shadow-sm transition-all duration-200 hover:bg-[#eab90d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          <button
+            type="button"
+            onClick={onOpenAdmissionModal}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-[#F5C518] px-6 py-3 text-sm font-bold text-[#0B2A63] shadow-sm transition-all duration-200 hover:bg-[#eab90d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Enquire for Admission
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </button>
         </div>
       </div>
     </section>
