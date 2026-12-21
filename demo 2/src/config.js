@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   },
   contact: {
     // International format without '+' or spaces, used for https://wa.me/<number>
-    whatsappNumber: '919876543210',
+    whatsappNumber: '919123646493',
     phoneDisplay: '+91 98765 43210 / 98300 12345',
     primaryPhoneHref: 'tel:+919876543210',
     secondaryPhoneDisplay: '+91 98300 12345',
