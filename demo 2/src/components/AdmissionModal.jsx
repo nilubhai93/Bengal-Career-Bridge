@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Mail, X } from 'lucide-react';
 import {
   SITE_CONFIG,
-  buildFormSubmitUrl,
   validateEnquiryForm,
 } from '../config';
 
@@ -85,25 +84,24 @@ export default function AdmissionModal({ isOpen, onClose }) {
     setSubmitSuccess(false);
 
     try {
-      const response = await fetch(buildFormSubmitUrl(), {
+      const payload = new FormData();
+      payload.append('access_key', SITE_CONFIG.web3forms.accessKey);
+      payload.append(
+        'subject',
+        `New Admission Enquiry (${formData.course}) - ${SITE_CONFIG.brandName}`
+      );
+      payload.append('from_name', SITE_CONFIG.brandName);
+      payload.append('name', formData.fullName.trim());
+      payload.append('phone', formData.phone.trim());
+      payload.append('course', formData.course);
+
+      const response = await fetch(SITE_CONFIG.web3forms.endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.fullName.trim(),
-          phone: formData.phone.trim(),
-          course: formData.course,
-          _subject: `New Admission Enquiry (${formData.course}) - ${SITE_CONFIG.brandName}`,
-          _template: 'table',
-        }),
+        body: payload,
       });
 
       const data = await response.json().catch(() => ({}));
-      const ok = response.ok && (data.success === 'true' || data.success === true);
-
-      if (!ok) {
+      if (!response.ok || !data.success) {
         throw new Error(
           data.message || 'Unable to send your enquiry right now. Please try again.'
         );
@@ -306,7 +304,8 @@ export default function AdmissionModal({ isOpen, onClose }) {
                     Enquiry sent successfully!
                   </p>
                   <p className="mt-0.5 text-slate-600">
-                    Your application details have been emailed to {SITE_CONFIG.contact.email}.
+                    Your application details have been emailed to{' '}
+                    {SITE_CONFIG.web3forms.recipientEmail}.
                   </p>
                 </div>
               </div>

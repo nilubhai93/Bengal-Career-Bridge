@@ -41,14 +41,12 @@ export const SITE_CONFIG = {
   ],
   defaultWhatsAppGreeting:
     'Hello Bengal Career Bridge, I would like to enquire about admission and technical training programs.',
+  web3forms: {
+    endpoint: 'https://api.web3forms.com/submit',
+    accessKey: 'd9c6ecf7-f015-4c86-aabc-07efa137fe60',
+    recipientEmail: 'bengalcareerbridge@gmail.com',
+  },
 };
-
-/**
- * Generates the FormSubmit AJAX endpoint for sending form enquiries to email.
- */
-export function buildFormSubmitUrl(email = SITE_CONFIG.contact.email) {
-  return `https://formsubmit.co/ajax/${encodeURIComponent(email.trim())}`;
-}
 
 /**
  * Generates a properly encoded https://wa.me/ URL for any message text.
