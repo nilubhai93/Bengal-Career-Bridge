@@ -60,12 +60,17 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C518]" aria-hidden="true" />
-                <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="break-all hover:text-white"
-                >
-                  {SITE_CONFIG.contact.email}
-                </a>
+                <span className="flex flex-col gap-1">
+                  {SITE_CONFIG.contact.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="break-all hover:text-white"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C518]" aria-hidden="true" />

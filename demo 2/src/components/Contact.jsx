@@ -112,13 +112,16 @@ export default function Contact() {
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Email
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-[#172B4D]">
-                    <a
-                      href={`mailto:${SITE_CONFIG.contact.email}`}
-                      className="break-all transition-colors hover:text-[#1265B5]"
-                    >
-                      {SITE_CONFIG.contact.email}
-                    </a>
+                  <dd className="mt-1 flex flex-col gap-1 text-base font-semibold text-[#172B4D]">
+                    {SITE_CONFIG.contact.emails.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        className="break-all transition-colors hover:text-[#1265B5]"
+                      >
+                        {email}
+                      </a>
+                    ))}
                   </dd>
                 </div>
               </div>

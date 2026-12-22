@@ -21,6 +21,7 @@ export const SITE_CONFIG = {
     secondaryPhoneDisplay: '+91 98300 12345',
     secondaryPhoneHref: 'tel:+919830012345',
     email: 'info@bengalcareerbridge.in',
+    emails: ['info@bengalcareerbridge.in', 'bengalcareerbridge@gmail.com'],
     website: 'www.bengalcareerbridge.in',
     websiteUrl: 'https://www.bengalcareerbridge.in',
     location: 'Kolkata, West Bengal',

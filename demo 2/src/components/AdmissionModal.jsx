@@ -29,6 +29,19 @@ export default function AdmissionModal({ isOpen, onClose }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const focusTimer = window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 0);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && !isSubmitting) {
         onClose();
@@ -36,14 +49,8 @@ export default function AdmissionModal({ isOpen, onClose }) {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    const focusTimer = window.setTimeout(() => {
-      nameInputRef.current?.focus();
-    }, 0);
-
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
-      window.clearTimeout(focusTimer);
     };
   }, [isOpen, isSubmitting, onClose]);
 
@@ -141,192 +148,208 @@ export default function AdmissionModal({ isOpen, onClose }) {
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className="pr-8">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#F7FAFE] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#16803C] ring-1 ring-slate-200/80">
-            <span className="h-2 w-2 rounded-full bg-[#F5C518]" aria-hidden="true" />
-            Admission Open
-          </div>
-          <h2
-            id="admission-modal-title"
-            className="mt-3 text-xl font-bold text-[#0B2A63] sm:text-2xl"
-          >
-            Apply for Admission
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Share your details and choose a course to send your enquiry by email.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-          <div>
-            <label
-              htmlFor="modal-fullName"
-              className="block text-sm font-semibold text-[#0B2A63]"
+        {submitSuccess ? (
+          <div role="status" className="py-4 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#16803C]/10 text-[#16803C]">
+              <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+            </div>
+            <h2
+              id="admission-modal-title"
+              className="mt-4 text-xl font-bold text-[#0B2A63] sm:text-2xl"
             >
-              Full Name <span className="text-red-600">*</span>
-            </label>
-            <input
-              ref={nameInputRef}
-              id="modal-fullName"
-              name="fullName"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="Enter your full name"
-              value={formData.fullName}
-              onChange={handleChange}
-              disabled={isSubmitting}
-              aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? 'modal-fullName-error' : undefined}
-              className={`mt-1.5 block w-full rounded-xl border px-4 py-2.5 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
-                errors.fullName
-                  ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                  : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
-              }`}
-            />
-            {errors.fullName && (
-              <p
-                id="modal-fullName-error"
-                className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+              Enquiry Submitted Successfully!
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Your admission enquiry has been sent to{' '}
+              <span className="font-semibold text-[#0B2A63]">
+                {SITE_CONFIG.web3forms.recipientEmail}
+              </span>
+              . Our team will contact you shortly.
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="inline-flex flex-1 cursor-pointer items-center justify-center rounded-xl bg-[#0B2A63] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1265B5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5]"
               >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {errors.fullName}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="modal-phone"
-              className="block text-sm font-semibold text-[#0B2A63]"
-            >
-              Phone Number <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="modal-phone"
-              name="phone"
-              type="tel"
-              required
-              autoComplete="tel"
-              placeholder="e.g. +91 98765 43210"
-              value={formData.phone}
-              onChange={handleChange}
-              disabled={isSubmitting}
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={errors.phone ? 'modal-phone-error' : undefined}
-              className={`mt-1.5 block w-full rounded-xl border px-4 py-2.5 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
-                errors.phone
-                  ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                  : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
-              }`}
-            />
-            {errors.phone && (
-              <p
-                id="modal-phone-error"
-                className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+                Done
+              </button>
+              <button
+                type="button"
+                onClick={() => setSubmitSuccess(false)}
+                className="inline-flex flex-1 cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B2A63] transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5]"
               >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {errors.phone}
-              </p>
-            )}
+                Send Another
+              </button>
+            </div>
           </div>
-
-          <div>
-            <label
-              htmlFor="modal-course"
-              className="block text-sm font-semibold text-[#0B2A63]"
-            >
-              Which Course <span className="text-red-600">*</span>
-            </label>
-            <select
-              id="modal-course"
-              name="course"
-              required
-              value={formData.course}
-              onChange={handleChange}
-              disabled={isSubmitting}
-              aria-invalid={Boolean(errors.course)}
-              aria-describedby={errors.course ? 'modal-course-error' : undefined}
-              className={`mt-1.5 block w-full rounded-xl border bg-white px-4 py-2.5 text-base text-[#172B4D] transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
-                errors.course
-                  ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                  : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
-              }`}
-            >
-              <option value="">Select a course</option>
-              {SITE_CONFIG.enquiryCourses.map((course) => (
-                <option key={course.value} value={course.value}>
-                  {course.label}
-                </option>
-              ))}
-            </select>
-            {errors.course && (
-              <p
-                id="modal-course-error"
-                className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+        ) : (
+          <>
+            <div className="pr-8">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#F7FAFE] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#16803C] ring-1 ring-slate-200/80">
+                <span className="h-2 w-2 rounded-full bg-[#F5C518]" aria-hidden="true" />
+                Admission Open
+              </div>
+              <h2
+                id="admission-modal-title"
+                className="mt-3 text-xl font-bold text-[#0B2A63] sm:text-2xl"
               >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {errors.course}
+                Apply for Admission
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Share your details and choose a course to send your enquiry by email.
               </p>
-            )}
-          </div>
+            </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#0B2A63] px-6 py-3 text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#1265B5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-                Sending Enquiry...
-              </>
-            ) : (
-              <>
-                <Mail className="h-5 w-5" aria-hidden="true" />
-                Send Enquiry via Email
-              </>
-            )}
-          </button>
-
-          {submitSuccess && (
-            <div
-              role="status"
-              className="rounded-xl border border-[#16803C]/30 bg-[#16803C]/5 p-3.5 text-sm text-[#172B4D]"
-            >
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#16803C]"
-                  aria-hidden="true"
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="modal-fullName"
+                  className="block text-sm font-semibold text-[#0B2A63]"
+                >
+                  Full Name <span className="text-red-600">*</span>
+                </label>
+                <input
+                  ref={nameInputRef}
+                  id="modal-fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  placeholder="Enter your full name"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName ? 'modal-fullName-error' : undefined}
+                  className={`mt-1.5 block w-full rounded-xl border px-4 py-2.5 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
+                    errors.fullName
+                      ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                      : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
+                  }`}
                 />
-                <div>
-                  <p className="font-semibold text-[#0B2A63]">
-                    Enquiry sent successfully!
+                {errors.fullName && (
+                  <p
+                    id="modal-fullName-error"
+                    className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {errors.fullName}
                   </p>
-                  <p className="mt-0.5 text-slate-600">
-                    Your application details have been emailed to{' '}
-                    {SITE_CONFIG.web3forms.recipientEmail}.
-                  </p>
-                </div>
+                )}
               </div>
-            </div>
-          )}
 
-          {submitError && (
-            <div
-              role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
-            >
-              <div className="flex items-start gap-2.5">
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold">Could not send enquiry</p>
-                  <p className="mt-0.5">{submitError}</p>
-                </div>
+              <div>
+                <label
+                  htmlFor="modal-phone"
+                  className="block text-sm font-semibold text-[#0B2A63]"
+                >
+                  Phone Number <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="modal-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="e.g. +91 98765 43210"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'modal-phone-error' : undefined}
+                  className={`mt-1.5 block w-full rounded-xl border px-4 py-2.5 text-base text-[#172B4D] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
+                    errors.phone
+                      ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                      : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
+                  }`}
+                />
+                {errors.phone && (
+                  <p
+                    id="modal-phone-error"
+                    className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {errors.phone}
+                  </p>
+                )}
               </div>
-            </div>
-          )}
-        </form>
+
+              <div>
+                <label
+                  htmlFor="modal-course"
+                  className="block text-sm font-semibold text-[#0B2A63]"
+                >
+                  Which Course <span className="text-red-600">*</span>
+                </label>
+                <select
+                  id="modal-course"
+                  name="course"
+                  required
+                  value={formData.course}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.course)}
+                  aria-describedby={errors.course ? 'modal-course-error' : undefined}
+                  className={`mt-1.5 block w-full rounded-xl border bg-white px-4 py-2.5 text-base text-[#172B4D] transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
+                    errors.course
+                      ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                      : 'border-slate-300 focus:border-[#1265B5] focus:ring-[#1265B5]/20'
+                  }`}
+                >
+                  <option value="">Select a course</option>
+                  {SITE_CONFIG.enquiryCourses.map((course) => (
+                    <option key={course.value} value={course.value}>
+                      {course.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.course && (
+                  <p
+                    id="modal-course-error"
+                    className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {errors.course}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#0B2A63] px-6 py-3 text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#1265B5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1265B5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                    Sending Enquiry...
+                  </>
+                ) : (
+                  <>
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                    Send Enquiry via Email
+                  </>
+                )}
+              </button>
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold">Could not send enquiry</p>
+                      <p className="mt-0.5">{submitError}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </form>
+          </>
+        )}
       </div>
     </div>
   );
