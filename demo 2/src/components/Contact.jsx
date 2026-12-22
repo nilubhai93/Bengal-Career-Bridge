@@ -91,14 +91,14 @@ export default function Contact() {
                       href={SITE_CONFIG.contact.primaryPhoneHref}
                       className="transition-colors hover:text-[#1265B5]"
                     >
-                      +91 98765 43210
+                      +91 9123646493
                     </a>
                     <span className="mx-1.5 text-slate-400">/</span>
                     <a
                       href={SITE_CONFIG.contact.secondaryPhoneHref}
                       className="transition-colors hover:text-[#1265B5]"
                     >
-                      98300 12345
+                      9933150353
                     </a>
                   </dd>
                 </div>

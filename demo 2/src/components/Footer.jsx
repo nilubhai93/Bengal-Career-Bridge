@@ -50,11 +50,11 @@ export default function Footer() {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C518]" aria-hidden="true" />
                 <span>
                   <a href={SITE_CONFIG.contact.primaryPhoneHref} className="hover:text-white">
-                    +91 98765 43210
+                    +91 9123646493
                   </a>{' '}
                   /{' '}
                   <a href={SITE_CONFIG.contact.secondaryPhoneHref} className="hover:text-white">
-                    98300 12345
+                    9933150353
                   </a>
                 </span>
               </li>
