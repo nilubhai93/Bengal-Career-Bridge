@@ -12,7 +12,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <a href="#home" className="inline-block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <a
+              href="#home"
+              aria-label={`${SITE_CONFIG.brandName} - Back to top`}
+              className="inline-block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
               <Logo variant="light" />
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">

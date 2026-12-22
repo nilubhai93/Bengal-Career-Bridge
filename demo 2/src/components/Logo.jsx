@@ -7,14 +7,14 @@ export default function Logo({ variant = 'dark' }) {
   return (
     <span className="inline-flex items-center gap-3 select-none">
       <img
-        src="/images/logo.png"
-        alt=""
+        src="/images/bengal-career-bridge-logo.webp"
+        alt="Bengal Career Bridge official logo"
         width="48"
         height="48"
+        decoding="async"
         className={`h-11 w-11 shrink-0 rounded-xl object-contain sm:h-12 sm:w-12 ${
           isLight ? 'bg-white p-0.5 shadow-xs' : 'bg-white ring-1 ring-slate-200/70'
         }`}
-        aria-hidden="true"
       />
       <span className="flex flex-col leading-tight">
         <span

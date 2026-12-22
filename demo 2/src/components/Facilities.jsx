@@ -4,7 +4,8 @@ import { Award, FlaskConical, Gauge, Leaf, Users, Wrench } from 'lucide-react';
 const FACILITIES = [
   {
     title: 'Modern Laboratories',
-    description: 'Dedicated technical labs equipped for electrical, electronics, EV, and battery testing.',
+    description:
+      'Dedicated technical labs in Kolkata equipped for Mechanical, Electrical, Electronics, EV, and battery testing.',
     icon: FlaskConical,
   },
   {
@@ -48,7 +49,8 @@ export default function Facilities() {
           </h2>
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#F5C518]" aria-hidden="true" />
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Practical infrastructure designed to build real technical confidence.
+            Practical training infrastructure in Kolkata designed to build real technical
+            confidence.
           </p>
         </div>
 

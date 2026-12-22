@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-slate-200/70 bg-[#F7FAFE] py-12 sm:py-16 lg:py-24"
+      className="relative overflow-hidden border-b border-slate-200/70 bg-[#F7FAFE] pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-8 lg:pb-14"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Content */}
@@ -19,17 +19,20 @@ export default function Hero() {
             Admission Open
           </div>
 
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0B2A63] sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="mt-3.5 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0B2A63] sm:text-5xl lg:text-[3.25rem]">
             {SITE_CONFIG.tagline}
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#172B4D] sm:text-lg">
-            <strong>{SITE_CONFIG.brandName}</strong> equips students and aspiring technicians with
-            practical, industry-aligned skill development in{' '}
+            <strong>{SITE_CONFIG.brandName}</strong> is a{' '}
+            <span className="font-semibold text-[#0B2A63]">
+              technical training institute in Kolkata
+            </span>{' '}
+            equipping students with practical ITI and Diploma skill development in{' '}
             <span className="font-semibold text-[#0B2A63]">
               Mechanical, Electrical, and Electronics
             </span>{' '}
-            training—built for tomorrow&apos;s green technology careers.
+            — focused on EV, Solar Energy, and Battery Technology careers.
           </p>
 
           {/* Key Focus Highlights */}
@@ -83,7 +86,7 @@ export default function Hero() {
             <div className="overflow-hidden rounded-xl bg-slate-100">
               <img
                 src="/images/hero-institute.webp"
-                alt="Modern Bengal Career Bridge technical training institute featuring electric vehicle charging, rooftop solar panels, and trainees"
+                alt="Bengal Career Bridge technical training institute in Kolkata featuring electric vehicle charging, rooftop solar PV panels, and hands-on engineering labs"
                 width="1280"
                 height="720"
                 loading="eager"

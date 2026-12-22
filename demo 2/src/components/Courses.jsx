@@ -12,18 +12,20 @@ import {
 const COURSE_PROGRAMS = [
   {
     title: 'Industrial Training Institute (ITI)',
-    subtitle: 'Trade-based industry skills.',
+    subtitle:
+      'Trade-based industry skills and practical ITI training in Kolkata for technical job readiness.',
     image: '/images/course-iti.webp',
-    alt: 'Industrial Training Institute workshop with technical trainees operating precision tools',
+    alt: 'Industrial Training Institute (ITI) workshop in Kolkata with technical trainees operating precision tools',
     icon: Wrench,
     emoji: '',
     enquiryValue: 'ITI',
   },
   {
     title: 'Diploma Programs',
-    subtitle: 'Application-oriented technical education.',
+    subtitle:
+      'Application-oriented Diploma technical courses in Kolkata covering Mechanical, Electrical, and Electronics.',
     image: '/images/course-diploma.webp',
-    alt: 'Diploma engineering students working with power electronics and diagnostic equipment',
+    alt: 'Diploma technical course students in Kolkata practicing electrical and electronics diagnostics',
     icon: Award,
     emoji: '',
     enquiryValue: 'Diploma',
@@ -32,15 +34,15 @@ const COURSE_PROGRAMS = [
 
 const SPECIALIZATIONS = [
   {
-    title: 'Electrical Vehicle (EV)',
+    title: 'Electric Vehicle (EV) Technology',
     emoji: '⚡',
     icon: Zap,
     image: '/images/spec-ev.webp',
-    alt: 'Electric Vehicle cutaway chassis and high-voltage diagnostics training bay',
+    alt: 'Electric Vehicle (EV) training in Kolkata showing cutaway chassis and high-voltage diagnostics lab',
     enquiryValue: 'EV',
     topics: [
-      'EV Service & Maintenance',
-      'Battery Management System (BMS)',
+      'EV Service & Maintenance Course',
+      'Battery Management System (BMS) Training',
       'EV Components & Diagnostics',
     ],
   },
@@ -49,11 +51,11 @@ const SPECIALIZATIONS = [
     emoji: '☀️',
     icon: Sun,
     image: '/images/spec-solar.webp',
-    alt: 'Trainees installing and testing monocrystalline solar PV panels and inverter',
+    alt: 'Solar energy training in Kolkata with trainees installing monocrystalline solar PV panels and inverter',
     enquiryValue: 'Solar Energy',
     topics: [
-      'Solar PV System Installation',
-      'Operation & Maintenance',
+      'Solar PV System Installation Training',
+      'Solar Operation & Maintenance',
       'Solar System Design & Safety',
     ],
   },
@@ -62,7 +64,7 @@ const SPECIALIZATIONS = [
     emoji: '🔋',
     icon: BatteryCharging,
     image: '/images/spec-battery.webp',
-    alt: 'Lithium-ion battery module assembly and cell diagnostic testing laboratory',
+    alt: 'Battery technology training in Kolkata with lithium-ion cell testing and pack assembly bench',
     enquiryValue: 'Battery Technology',
     topics: [
       'Battery Manufacturing Basics',
@@ -94,9 +96,9 @@ export default function Courses() {
 
         {/* Courses Grid */}
         <div className="mt-12">
-          <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">
+          <p className="font-[var(--font-heading)] text-xl font-bold text-[#0B2A63] sm:text-2xl">
             Training Programs
-          </h3>
+          </p>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:gap-8">
             {COURSE_PROGRAMS.map((course) => {
               const Icon = course.icon;
@@ -112,6 +114,7 @@ export default function Courses() {
                       width="800"
                       height="450"
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -121,14 +124,14 @@ export default function Courses() {
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B2A63]/10 text-[#0B2A63]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
-                        <h4 className="text-lg font-bold text-[#0B2A63]">
+                        <h3 className="text-lg font-bold text-[#0B2A63]">
                           {course.title}
                           {course.emoji && (
                             <span className="ml-1.5" aria-hidden="true">
                               {course.emoji}
                             </span>
                           )}
-                        </h4>
+                        </h3>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                         {course.subtitle}
@@ -153,9 +156,9 @@ export default function Courses() {
 
         {/* Specialization Areas */}
         <div className="mt-16">
-          <h3 className="text-xl font-bold text-[#0B2A63] sm:text-2xl">
+          <p className="font-[var(--font-heading)] text-xl font-bold text-[#0B2A63] sm:text-2xl">
             Specialization Areas
-          </h3>
+          </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SPECIALIZATIONS.map((spec) => {
               const Icon = spec.icon;
@@ -171,6 +174,7 @@ export default function Courses() {
                       width="800"
                       height="450"
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -180,14 +184,14 @@ export default function Courses() {
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#16803C]/10 text-[#16803C]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
-                        <h4 className="text-base font-bold text-[#0B2A63] sm:text-lg">
+                        <h3 className="text-base font-bold text-[#0B2A63] sm:text-lg">
                           {spec.title}
                           {spec.emoji && (
                             <span className="ml-1.5" aria-hidden="true">
                               {spec.emoji}
                             </span>
                           )}
-                        </h4>
+                        </h3>
                       </div>
 
                       <ul className="mt-4 space-y-2">

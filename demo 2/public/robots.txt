@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bengalcareerbridge.in/sitemap.xml
+Sitemap: https://bengalcareerbridge.in/sitemap.xml

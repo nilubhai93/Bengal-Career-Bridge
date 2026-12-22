@@ -22,13 +22,13 @@ export default function About() {
           </h2>
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#F5C518]" aria-hidden="true" />
           <p className="mt-6 text-base leading-relaxed text-[#172B4D] sm:text-lg">
-            Bengal Career Bridge is a skill development and career training initiative committed to
-            bridging the gap between education and industry.
+            Bengal Career Bridge is a skill development and technical career training initiative in
+            Kolkata, West Bengal, committed to bridging the gap between education and industry.
           </p>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            We provide industry-relevant, hands-on training in Mechanical, Electrical, and
-            Electronics, with a special focus on future-ready domains such as Electric Vehicles,
-            Solar Energy, and Battery Technologies.
+            We provide industry-relevant, hands-on Mechanical, Electrical, and Electronics training
+            in Kolkata and West Bengal, with a special focus on EV training, Solar Energy training,
+            and Battery Technology courses.
           </p>
         </div>
 

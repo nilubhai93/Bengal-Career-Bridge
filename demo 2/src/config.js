@@ -7,23 +7,30 @@ export const SITE_CONFIG = {
   brandName: 'Bengal Career Bridge',
   tagline: 'Connecting Talent to Tomorrow',
   seo: {
-    title: 'Bengal Career Bridge | Skill Development & Technical Training',
+    title: 'Bengal Career Bridge | EV, Solar & Battery Technology Training in Kolkata',
     description:
-      'Bengal Career Bridge provides industry-oriented technical training in EV Technology, Solar Energy, Battery Technology, Mechanical, Electrical and Electronics.',
-    canonicalUrl: 'https://www.bengalcareerbridge.in/',
-    ogImageUrl: 'https://www.bengalcareerbridge.in/images/hero-institute.webp',
+      'Bengal Career Bridge offers ITI, Diploma and industry-oriented technical training in Kolkata. Explore EV technology, solar energy, battery systems, mechanical, electrical and electronics courses. Enquire for admission today.',
+    organizationDescription:
+      'Bengal Career Bridge is a technical skill development and career training initiative focused on Mechanical, Electrical, Electronics, Electric Vehicle Technology, Solar Energy, and Battery Technology.',
+    canonicalUrl: 'https://bengalcareerbridge.in/',
+    ogImageUrl: 'https://bengalcareerbridge.in/images/hero-institute.webp',
+    ogImageAlt:
+      'Bengal Career Bridge technical training institute in Kolkata featuring EV charging, rooftop solar panels, and engineering labs',
+    logoUrl: 'https://bengalcareerbridge.in/images/bengal-career-bridge-logo.png',
   },
   contact: {
     // International format without '+' or spaces, used for https://wa.me/<number>
     whatsappNumber: '919123646493',
-    phoneDisplay: '+91 98765 43210 / 98300 12345',
-    primaryPhoneHref: 'tel:+919876543210',
-    secondaryPhoneDisplay: '+91 98300 12345',
-    secondaryPhoneHref: 'tel:+919830012345',
+    phoneDisplay: '+91 9123646493 / 9933150353',
+    primaryPhoneDisplay: '+91 9123646493',
+    primaryPhoneHref: 'tel:+919123646493',
+    secondaryPhoneDisplay: '9933150353',
+    secondaryPhoneHref: 'tel:+919933150353',
+    telephones: ['+91-9123646493', '+91-9933150353'],
     email: 'info@bengalcareerbridge.in',
     emails: ['info@bengalcareerbridge.in', 'bengalcareerbridge@gmail.com'],
     website: 'www.bengalcareerbridge.in',
-    websiteUrl: 'https://www.bengalcareerbridge.in',
+    websiteUrl: 'https://bengalcareerbridge.in/',
     location: 'Kolkata, West Bengal',
   },
   navigation: [
@@ -48,6 +55,70 @@ export const SITE_CONFIG = {
     recipientEmail: 'bengalcareerbridge@gmail.com',
   },
 };
+
+/**
+ * Builds valid Schema.org JSON-LD using only verified organisation details.
+ */
+export function buildStructuredData() {
+  const baseUrl = SITE_CONFIG.seo.canonicalUrl;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'EducationalOrganization',
+        '@id': `${baseUrl}#organization`,
+        name: SITE_CONFIG.brandName,
+        slogan: SITE_CONFIG.tagline,
+        description: SITE_CONFIG.seo.organizationDescription,
+        url: baseUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: SITE_CONFIG.seo.logoUrl,
+          width: 512,
+          height: 512,
+        },
+        image: SITE_CONFIG.seo.ogImageUrl,
+        email: SITE_CONFIG.contact.emails,
+        telephone: SITE_CONFIG.contact.telephones,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Kolkata',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
+        },
+        areaServed: [
+          { '@type': 'City', name: 'Kolkata' },
+          { '@type': 'State', name: 'West Bengal' },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}#website`,
+        url: baseUrl,
+        name: SITE_CONFIG.brandName,
+        description: SITE_CONFIG.seo.description,
+        inLanguage: 'en-IN',
+        publisher: { '@id': `${baseUrl}#organization` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${baseUrl}#webpage`,
+        url: baseUrl,
+        name: SITE_CONFIG.seo.title,
+        description: SITE_CONFIG.seo.description,
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${baseUrl}#website` },
+        about: { '@id': `${baseUrl}#organization` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: SITE_CONFIG.seo.ogImageUrl,
+          width: 1280,
+          height: 720,
+        },
+      },
+    ],
+  };
+}
 
 /**
  * Generates a properly encoded https://wa.me/ URL for any message text.
