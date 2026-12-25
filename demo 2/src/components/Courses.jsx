@@ -13,9 +13,9 @@ const COURSE_PROGRAMS = [
   {
     title: 'Industrial Training Institute (ITI)',
     subtitle:
-      'Trade-based industry skills and practical ITI training in Kolkata for technical job readiness.',
+      'Trade-based industry skills and practical ITI courses in Kolkata for technical job readiness.',
     image: '/images/course-iti.webp',
-    alt: 'Industrial Training Institute (ITI) workshop in Kolkata with technical trainees operating precision tools',
+    alt: 'ITI courses and practical technical training workshop in Kolkata with trainees operating precision tools',
     icon: Wrench,
     emoji: '',
     enquiryValue: 'ITI',
@@ -23,9 +23,9 @@ const COURSE_PROGRAMS = [
   {
     title: 'Diploma Programs',
     subtitle:
-      'Application-oriented Diploma technical courses in Kolkata covering Mechanical, Electrical, and Electronics.',
+      'Application-oriented Diploma training in Kolkata covering Mechanical, Electrical, and Electronics.',
     image: '/images/course-diploma.webp',
-    alt: 'Diploma technical course students in Kolkata practicing electrical and electronics diagnostics',
+    alt: 'Diploma training in Kolkata with students practicing mechanical, electrical, and electronics diagnostics',
     icon: Award,
     emoji: '',
     enquiryValue: 'Diploma',
@@ -94,8 +94,8 @@ export default function Courses() {
           </h2>
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#F5C518]" aria-hidden="true" />
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Structured technical programs paired with high-demand green energy and engineering
-            specializations.
+            Structured ITI training in Kolkata, Diploma programs, and technical courses in West
+            Bengal paired with future-ready green energy specializations.
           </p>
         </div>
 

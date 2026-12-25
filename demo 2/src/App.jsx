@@ -7,6 +7,7 @@ import Facilities from './components/Facilities';
 import Careers from './components/Careers';
 import WhyChooseUs from './components/WhyChooseUs';
 import Contact from './components/Contact';
+import SeoOverview from './components/SeoOverview';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import AdmissionModal from './components/AdmissionModal';
@@ -37,6 +38,7 @@ export default function App() {
           <Careers />
           <WhyChooseUs onOpenAdmissionModal={openAdmissionModal} />
           <Contact />
+          <SeoOverview />
         </main>
 
         <Footer />

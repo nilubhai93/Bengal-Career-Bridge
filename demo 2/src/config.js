@@ -7,11 +7,11 @@ export const SITE_CONFIG = {
   brandName: 'Bengal Career Bridge',
   tagline: 'Connecting Talent to Tomorrow',
   seo: {
-    title: 'Bengal Career Bridge | EV, Solar & Battery Technology Training in Kolkata',
+    title: 'Technical Training Institute in Kolkata | Bengal Career Bridge',
     description:
-      'Bengal Career Bridge offers ITI, Diploma and industry-oriented technical training in Kolkata. Explore EV technology, solar energy, battery systems, mechanical, electrical and electronics courses. Enquire for admission today.',
+      'Bengal Career Bridge offers industry-oriented technical training in Kolkata, West Bengal, covering Mechanical, Electrical, Electronics, EV, Solar Energy and Battery Technology.',
     organizationDescription:
-      'Bengal Career Bridge is a technical skill development and career training initiative focused on Mechanical, Electrical, Electronics, Electric Vehicle Technology, Solar Energy, and Battery Technology.',
+      'Bengal Career Bridge is a technical skill development and career training initiative in Kolkata, West Bengal, focused on Mechanical, Electrical, Electronics, Electric Vehicle Technology, Solar Energy, and Battery Technology.',
     canonicalUrl: 'https://bengalcareerbridge.in/',
     ogImageUrl: 'https://bengalcareerbridge.in/images/hero-institute.webp',
     ogImageAlt:

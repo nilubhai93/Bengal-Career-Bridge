@@ -5,12 +5,13 @@ const FACILITIES = [
   {
     title: 'Modern Laboratories',
     description:
-      'Dedicated technical labs in Kolkata equipped for Mechanical, Electrical, Electronics, EV, and battery testing.',
+      'Dedicated technical labs supporting Mechanical training in Kolkata, Electrical and Electronics training, EV, and battery testing.',
     icon: FlaskConical,
   },
   {
     title: 'Practice-Oriented Training',
-    description: 'Learning centered on real tools, components, and guided workshop sessions.',
+    description:
+      'Practical technical training centered on real tools, components, and guided workshop sessions.',
     icon: Wrench,
   },
   {
@@ -30,7 +31,8 @@ const FACILITIES = [
   },
   {
     title: 'Focus on Green & Clean Energy',
-    description: 'Curriculum aligned with Electric Vehicles, Solar PV, and energy storage systems.',
+    description:
+      'Renewable energy training in West Bengal aligned with Electric Vehicles, Solar PV, and energy storage systems.',
     icon: Leaf,
   },
 ];
@@ -49,8 +51,8 @@ export default function Facilities() {
           </h2>
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#F5C518]" aria-hidden="true" />
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Practical training infrastructure in Kolkata designed to build real technical
-            confidence.
+            Engineering training institute infrastructure in Kolkata designed to build real
+            technical confidence.
           </p>
         </div>
 
