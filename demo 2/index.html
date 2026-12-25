@@ -60,20 +60,28 @@
       content="Bengal Career Bridge technical training institute in Kolkata featuring EV charging, rooftop solar panels, and engineering labs"
     />
 
-    <!-- Preload LCP Hero Image & Preconnect Fonts -->
+    <!-- Preload LCP Hero Image & Non-Blocking Fonts -->
     <link
       rel="preload"
       as="image"
-      href="/images/hero-institute.webp"
-      type="image/webp"
+      imagesrcset="/images/hero-institute-640.webp 640w, /images/hero-institute-960.webp 960w, /images/hero-institute.webp 1280w"
+      imagesizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), 580px"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional"
+      />
+    </noscript>
 
     <!-- Structured Data (JSON-LD) -->
     <script id="structured-data" type="application/ld+json">

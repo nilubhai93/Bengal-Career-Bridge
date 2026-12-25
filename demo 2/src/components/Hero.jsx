@@ -86,6 +86,8 @@ export default function Hero() {
             <div className="overflow-hidden rounded-xl bg-slate-100">
               <img
                 src="/images/hero-institute.webp"
+                srcSet="/images/hero-institute-640.webp 640w, /images/hero-institute-960.webp 960w, /images/hero-institute.webp 1280w"
+                sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), 580px"
                 alt="Bengal Career Bridge technical training institute in Kolkata featuring electric vehicle charging, rooftop solar PV panels, and hands-on engineering labs"
                 width="1280"
                 height="720"

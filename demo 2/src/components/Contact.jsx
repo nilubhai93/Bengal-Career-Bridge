@@ -77,16 +77,16 @@ export default function Contact() {
               admission enquiries.
             </p>
 
-            <dl className="mt-7 space-y-5">
-              <div className="flex items-start gap-4">
+            <ul className="mt-7 space-y-5">
+              <li className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FAFE] text-[#1265B5] ring-1 ring-slate-200/80">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Phone
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold text-[#172B4D]">
+                  </p>
+                  <div className="mt-1 text-base font-semibold text-[#172B4D]">
                     <a
                       href={SITE_CONFIG.contact.primaryPhoneHref}
                       className="transition-colors hover:text-[#1265B5]"
@@ -100,19 +100,19 @@ export default function Contact() {
                     >
                       9933150353
                     </a>
-                  </dd>
+                  </div>
                 </div>
-              </div>
+              </li>
 
-              <div className="flex items-start gap-4">
+              <li className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FAFE] text-[#1265B5] ring-1 ring-slate-200/80">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Email
-                  </dt>
-                  <dd className="mt-1 flex flex-col gap-1 text-base font-semibold text-[#172B4D]">
+                  </p>
+                  <div className="mt-1 flex flex-col gap-1 text-base font-semibold text-[#172B4D]">
                     {SITE_CONFIG.contact.emails.map((email) => (
                       <a
                         key={email}
@@ -122,19 +122,19 @@ export default function Contact() {
                         {email}
                       </a>
                     ))}
-                  </dd>
+                  </div>
                 </div>
-              </div>
+              </li>
 
-              <div className="flex items-start gap-4">
+              <li className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FAFE] text-[#1265B5] ring-1 ring-slate-200/80">
                   <Globe className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Website
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold text-[#172B4D]">
+                  </p>
+                  <div className="mt-1 text-base font-semibold text-[#172B4D]">
                     <a
                       href={SITE_CONFIG.contact.websiteUrl}
                       target="_blank"
@@ -143,24 +143,24 @@ export default function Contact() {
                     >
                       {SITE_CONFIG.contact.website}
                     </a>
-                  </dd>
+                  </div>
                 </div>
-              </div>
+              </li>
 
-              <div className="flex items-start gap-4">
+              <li className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FAFE] text-[#16803C] ring-1 ring-slate-200/80">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Location
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold text-[#172B4D]">
+                  </p>
+                  <div className="mt-1 text-base font-semibold text-[#172B4D]">
                     {SITE_CONFIG.contact.location}
-                  </dd>
+                  </div>
                 </div>
-              </div>
-            </dl>
+              </li>
+            </ul>
 
             <div className="mt-8 rounded-xl border border-[#16803C]/20 bg-[#16803C]/5 p-4">
               <p className="text-sm font-medium text-[#172B4D]">

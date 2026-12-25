@@ -74,6 +74,11 @@ const SPECIALIZATIONS = [
   },
 ];
 
+function buildCardSrcSet(basePath) {
+  const stem = basePath.replace(/\.webp$/, '');
+  return `${stem}-480.webp 480w, ${stem}-640.webp 640w, ${basePath} 800w`;
+}
+
 export default function Courses() {
   return (
     <section id="courses" className="bg-[#F7FAFE] py-16 sm:py-20 lg:py-24">
@@ -110,6 +115,8 @@ export default function Courses() {
                   <div className="relative aspect-video overflow-hidden bg-slate-100">
                     <img
                       src={course.image}
+                      srcSet={buildCardSrcSet(course.image)}
+                      sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 46vw, 592px"
                       alt={course.alt}
                       width="800"
                       height="450"
@@ -170,6 +177,8 @@ export default function Courses() {
                   <div className="relative aspect-video overflow-hidden bg-slate-100">
                     <img
                       src={spec.image}
+                      srcSet={buildCardSrcSet(spec.image)}
+                      sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
                       alt={spec.alt}
                       width="800"
                       height="450"
